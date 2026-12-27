@@ -1,16 +1,15 @@
-## Hi there 👋
+<div align="center">
 
-<!--
-**AtaberkGit1/AtaberkGit1** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+# MIGRADORR
 
-Here are some ideas to get you started:
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3000&pause=1200&color=5BA3B0&center=true&vCenter=true&width=500&lines=Ataberk+%E2%80%94+Developer;Her+g%C3%BCn+aktif+geli%C5%9Ftirme;Sade+tasar%C4%B1m%2C+temiz+kod." alt="Typing SVG" />
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+</div>
+
+### `// Hakkımda`
+
+```yaml
+isim: Ataberk
+hesap: Migradorr
+durum: "Aktif — her gün commit & geliştirme"
+hedef: "Fikirleri çalışan ve temiz projelere dönüştürmek"
