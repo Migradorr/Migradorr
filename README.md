@@ -1,15 +1,21 @@
 <div align="center">
-
-# MIGRADORR
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3000&pause=1200&color=5BA3B0&center=true&vCenter=true&width=500&lines=Ataberk+%E2%80%94+Developer;Her+g%C3%BCn+aktif+geli%C5%9Ftirme;Sade+tasar%C4%B1m%2C+temiz+kod." alt="Typing SVG" />
-
+  <img src="./assets/migi_terminal.svg" alt="Migradorr Live Migi Terminal" width="100%" />
 </div>
 
-### `// Hakkımda`
+<br />
 
-```yaml
-isim: Ataberk
-hesap: Migradorr
-durum: "Aktif — her gün commit & geliştirme"
-hedef: "Fikirleri çalışan ve temiz projelere dönüştürmek"
+<div align="center">
+  <a href="/Migradorr/Migradorr/issues/new?title=%5BMIGI%3AFEED%5D+Veri+Besle&body=Migi+icin+veri+paketi+gonderildi.+Sadece+Submit+butonuna+bas!">
+    <img src="./assets/btn_feed.svg" alt="Veri Besle" width="32%" />
+  </a>
+  <a href="/Migradorr/Migradorr/issues/new?title=%5BMIGI%3AWAKE%5D+Migi+Uyan&body=Migi+uyandirildi.+Sadece+Submit+butonuna+bas!">
+    <img src="./assets/btn_wake.svg" alt="Uyandir" width="32%" />
+  </a>
+  <a href="/Migradorr/Migradorr/issues/new?title=%5BMIGI%3ASCAN%5D+Parazit+Tara&body=Parazit+taramasi+baslatildi.+Sadece+Submit+butonuna+bas!">
+    <img src="./assets/btn_scan.svg" alt="Parazit Tara" width="32%" />
+  </a>
+</div>
+
+<p align="center">
+  <sub>Yukaridaki butonlardan birine tiklayip acilan Issue'yu gondermen yeterli — Migi ~15 saniye icinde canli olarak tepki verir ve ismini terminale yazar.</sub>
+</p>

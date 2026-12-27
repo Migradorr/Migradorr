@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 54" width="264" height="54" role="img" aria-label="&gt;&gt; UYANDIR">
+  <style>
+    text {
+      font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace;
+    }
+  </style>
+  <rect x="2" y="2" width="260" height="50" rx="9" fill="#0d1117" stroke="#8b949e" stroke-width="1.5" />
+  <rect x="12" y="14" width="4" height="26" rx="2" fill="#8b949e" />
+  <text x="28" y="25" fill="#e6edf3" font-size="13" font-weight="700">&gt;&gt; UYANDIR</text>
+  <text x="28" y="41" fill="#8b949e" font-size="10.5">+10 XP // Gozlem moduna al</text>
+</svg>
