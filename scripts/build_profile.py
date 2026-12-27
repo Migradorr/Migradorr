@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Migradorr Luxury Obsidian SVG Generator
-- Full-width massive diagonal ASCII Migi forearm (148x46) from assets/migi_ref.jpg
-- Realistic CSS blinking Migi eye + subtle diagonal champagne/platinum sheen
-- 15 large luxury obsidian language cards (5x3 grid), zero telemetry clutter
+Migradorr Luxury Obsidian SVG Generator (v3 - 8x Resolution Unicode Braille)
+- 272x168 sub-pixel Unicode Braille dot-matrix (136x42 cells) with Bayer 4x4 dithering
+- Luxury crimson / champagne-ivory / platinum color shading on pure obsidian void
+- Clean eye socket mask + pixel-locked CSS blinking Migi eye & diagonal sheen
+- 15 large luxury obsidian language cards (5x3 grid)
 """
 
 import html
@@ -15,9 +16,23 @@ ASSETS_DIR = ROOT / "assets"
 REF_IMAGE = ASSETS_DIR / "migi_ref.jpg"
 OUTPUT_SVG = ASSETS_DIR / "profile_obsidian.svg"
 
-ASCII_RAMP = "  .,:;i1tfLCG08@"
+EYE_REL_X = 0.612
+EYE_REL_Y = 0.392
 
-# Top 15 popular languages: (Name, Domain Label, Luxury Accent)
+# Unicode Braille 2x4 sub-pixel bit offsets
+BRAILLE_BITS = (
+    (0, 0, 0x01), (0, 1, 0x02), (0, 2, 0x04), (0, 3, 0x40),
+    (1, 0, 0x08), (1, 1, 0x10), (1, 2, 0x20), (1, 3, 0x80),
+)
+
+# 4x4 Ordered Bayer matrix (normalized 0..1) for smooth engraving-style shading
+BAYER_4X4 = (
+    (0 / 16,  8 / 16,  2 / 16, 10 / 16),
+    (12 / 16, 4 / 16, 14 / 16,  6 / 16),
+    (3 / 16, 11 / 16,  1 / 16,  9 / 16),
+    (15 / 16, 7 / 16, 13 / 16,  5 / 16),
+)
+
 TOP_15_LANGUAGES = [
     ("Python", "AI · AUTOMATION", "#c6b283"),
     ("C++", "ENGINE · SYSTEMS", "#c6b283"),
@@ -37,63 +52,87 @@ TOP_15_LANGUAGES = [
 ]
 
 
-def quantize_migi_color(r: int, g: int, b: int, lum: float) -> str:
-    """Luxury obsidian palette: pure black void, platinum blades, rich crimson tendons, warm ivory highlights."""
-    if lum < 18:
-        return ""
-    # Migi's olive-gold iris
-    if g > r + 4 and g > b + 12 and 60 < lum < 190:
+def quantize_migi_color(r: float, g: float, b: float, lum: float) -> str:
+    if g > r + 4 and g > b + 12 and 50 < lum < 195:
         return "#a6b370"
-    # Rich dark crimson muscle fibers
-    if r > g + 26 and r > b + 24:
-        if lum > 145:
-            return "#c45b5b"
-        if lum > 85:
-            return "#94393b"
-        return "#5e2225"
-    # Warm ivory / sinew highlights
-    if r > b + 16 and lum > 150:
-        return "#d8c4ae"
-    # Razor-sharp platinum-white blades
-    if lum > 205:
-        return "#f2f5f8"
-    if lum > 150:
-        return "#bcc6d0"
-    if lum > 90:
-        return "#76818e"
-    return "#3d4550"
+    if r > g + 20 and r > b + 18:
+        if lum > 135:
+            return "#d46868"
+        if lum > 72:
+            return "#a84447"
+        return "#782d31"
+    if r > b + 14 and lum > 140:
+        return "#e0ccb6"
+    if lum > 195:
+        return "#f4f7fa"
+    if lum > 135:
+        return "#c6cfd8"
+    if lum > 75:
+        return "#87929f"
+    return "#56606d"
 
 
-def build_massive_ascii(cols: int = 148, rows: int = 46, x0: float = 26.0, y0: float = 36.0, dy: float = 8.2) -> str:
+def build_braille_art(cell_cols: int = 136, cell_rows: int = 42, x0: float = 28.0, y0: float = 36.0, dy: float = 8.9) -> str:
     if not REF_IMAGE.exists():
         return (
             '  <text x="480" y="220" text-anchor="middle" class="mono" fill="#6e7681" font-size="12">'
-            'Upload assets/migi_ref.jpg to render diagonal ASCII Migi</text>'
+            'Upload assets/migi_ref.jpg to render Braille Migi</text>'
         )
 
-    img = Image.open(REF_IMAGE).convert("RGB")
-    img = ImageEnhance.Contrast(img).enhance(1.22)
-    img = ImageEnhance.Sharpness(img).enhance(1.30)
-    img = img.resize((cols, rows), Image.Resampling.LANCZOS)
+    px_w = cell_cols * 2
+    px_h = cell_rows * 4
 
-    ramp_len = len(ASCII_RAMP) - 1
+    img = Image.open(REF_IMAGE).convert("RGB")
+    img = ImageEnhance.Contrast(img).enhance(1.18)
+    img = ImageEnhance.Sharpness(img).enhance(1.30)
+    img = img.resize((px_w, px_h), Image.Resampling.LANCZOS)
+    pixels = img.load()
+
+    braille_blank = "\u2800"
     svg_lines = []
 
-    for row_idx in range(rows):
-        y = y0 + row_idx * dy
+    for row in range(cell_rows):
+        y = y0 + row * dy
         runs = []
         curr_color = None
         curr_buf = []
+        has_ink = False
 
-        for col_idx in range(cols):
-            r, g, b = img.getpixel((col_idx, row_idx))
-            lum = 0.299 * r + 0.587 * g + 0.114 * b
-            color = quantize_migi_color(r, g, b, lum)
-            if not color:
-                char = " "
+        for col in range(cell_cols):
+            # Mask out Migi's eye socket cleanly so only the animated vector eye renders there
+            dx_eye = (col / cell_cols - EYE_REL_X) / 0.030
+            dy_eye = (row / cell_rows - EYE_REL_Y) / 0.062
+            if dx_eye * dx_eye + dy_eye * dy_eye < 1.0:
+                char = braille_blank
                 color = "NONE"
             else:
-                char = ASCII_RAMP[max(1, int((lum / 255.0) * ramp_len))]
+                mask = 0
+                r_sum = g_sum = b_sum = l_sum = lit = 0.0
+
+                for dx, dy_sub, bit in BRAILLE_BITS:
+                    px = col * 2 + dx
+                    py = row * 4 + dy_sub
+                    r, g, b = pixels[px, py]
+                    lum = 0.299 * r + 0.587 * g + 0.114 * b
+                    if lum >= 16:
+                        # Gamma lift + Bayer 4x4 ordered dithering for smooth luxury shading
+                        val = (lum / 255.0) ** 0.72
+                        threshold = BAYER_4X4[py & 3][px & 3] * 0.85
+                        if val > threshold:
+                            mask |= bit
+                            r_sum += r
+                            g_sum += g
+                            b_sum += b
+                            l_sum += lum
+                            lit += 1.0
+
+                if mask == 0:
+                    char = braille_blank
+                    color = "NONE"
+                else:
+                    char = chr(0x2800 | mask)
+                    color = quantize_migi_color(r_sum / lit, g_sum / lit, b_sum / lit, l_sum / lit)
+                    has_ink = True
 
             if color == curr_color:
                 curr_buf.append(char)
@@ -106,8 +145,7 @@ def build_massive_ascii(cols: int = 148, rows: int = 46, x0: float = 26.0, y0: f
         if curr_buf:
             runs.append((curr_color, "".join(curr_buf)))
 
-        # Skip completely empty rows
-        if all(c == "NONE" for c, _ in runs):
+        if not has_ink:
             continue
 
         parts = []
@@ -119,7 +157,7 @@ def build_massive_ascii(cols: int = 148, rows: int = 46, x0: float = 26.0, y0: f
                 parts.append(f'<tspan fill="{c}">{escaped}</tspan>')
 
         svg_lines.append(
-            f'    <text x="{x0}" y="{y:.1f}" xml:space="preserve">{"".join(parts)}</text>'
+            f'    <text x="{x0}" y="{y:.1f}" textLength="904" lengthAdjust="spacing" xml:space="preserve">{"".join(parts)}</text>'
         )
 
     return "\n".join(svg_lines)
@@ -155,14 +193,15 @@ def render_large_cards() -> str:
 
 
 def render_svg() -> str:
-    ascii_art = build_massive_ascii(cols=148, rows=46, x0=26.0, y0=36.0, dy=8.2)
+    cell_rows = 42
+    dy = 8.9
+    braille_art = build_braille_art(cell_cols=136, cell_rows=cell_rows, x0=28.0, y0=36.0, dy=dy)
     cards_svg = render_large_cards()
 
-    # Migi's eye center on the 906x377 diagonal forearm canvas
-    eye_x = 581
-    eye_y = 184
+    eye_x = round(28 + EYE_REL_X * 904, 1)
+    eye_y = round(36 + EYE_REL_Y * (cell_rows * dy), 1)
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 666" width="960" height="666" role="img" aria-label="Migradorr Obsidian Edition">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 666" width="960" height="666" role="img" aria-label="Migradorr Obsidian Braille Edition">
   <defs>
     <linearGradient id="obsidianBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#050609" />
@@ -201,10 +240,10 @@ def render_svg() -> str:
     .mono {{
       font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
     }}
-    .ascii-hero text {{
-      font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
-      font-size: 10.2px;
-      font-weight: 600;
+    .braille-hero text {{
+      font-family: 'DejaVu Sans Mono', 'Segoe UI Symbol', 'Apple Symbols', 'JetBrains Mono', Consolas, monospace;
+      font-size: 9.2px;
+      font-weight: 400;
     }}
     .migi-eye {{
       transform-box: fill-box;
@@ -236,13 +275,12 @@ def render_svg() -> str:
   <rect x="1" y="1" width="958" height="664" rx="14" fill="url(#obsidianBg)" stroke="#1f2530" stroke-width="1" />
   <rect x="180" y="1" width="600" height="1.2" fill="url(#goldEdge)" />
 
-  <!-- Massive Diagonal ASCII Migi Hero Canvas -->
+  <!-- Massive Diagonal Unicode Braille Migi Canvas -->
   <g clip-path="url(#heroClip)">
-    <g class="ascii-hero">
-{ascii_art}
+    <g class="braille-hero">
+{braille_art}
     </g>
 
-    <!-- Subtle Luxury Specular Light Sweep -->
     <polygon class="sheen-sweep" points="-120,0 160,0 40,424 -240,424" fill="url(#diagSheen)" />
 
     <!-- Animated Blinking Migi Eye -->
@@ -255,7 +293,7 @@ def render_svg() -> str:
     </g>
   </g>
 
-  <!-- Minimalist Floating Editorial Signature (Top-Left Negative Space) -->
+  <!-- Minimalist Floating Editorial Signature -->
   <text x="32" y="44" class="sans" fill="#f3f4f6" font-size="16" font-weight="600" letter-spacing="6.5">MIGRADORR</text>
   <rect x="32" y="54" width="34" height="1.5" fill="#c6b283" />
   <text x="76" y="58.5" class="mono" fill="#6e7681" font-size="9.5" letter-spacing="3">ATABERK</text>
@@ -276,7 +314,7 @@ def render_svg() -> str:
 def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     OUTPUT_SVG.write_text(render_svg(), encoding="utf-8")
-    print("Luxury diagonal Migi + 15 large cards SVG generated.")
+    print("Obsidian 8x Unicode Braille Migi SVG generated.")
 
 
 if __name__ == "__main__":
