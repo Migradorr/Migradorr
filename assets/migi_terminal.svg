@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="Migradorr Interactive Migi Terminal">
   <defs>
     <linearGradient id="xpGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#5ba3b0" />
-      <stop offset="100%" stop-color="#5ba3b0" />
+      <stop offset="0%" stop-color="#8b949e" />
+      <stop offset="100%" stop-color="#6e7681" />
     </linearGradient>
     <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#5ba3b0" stop-opacity="0" />
-      <stop offset="50%" stop-color="#5ba3b0" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#5ba3b0" stop-opacity="0" />
+      <stop offset="0%" stop-color="#8b949e" stop-opacity="0" />
+      <stop offset="50%" stop-color="#8b949e" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#8b949e" stop-opacity="0" />
     </linearGradient>
     <clipPath id="termClip">
       <rect x="8" y="8" width="824" height="414" rx="12" />
@@ -69,34 +69,34 @@
   <text x="420" y="30" text-anchor="middle" fill="#8b949e" font-size="12" font-weight="600">migradorr@parasyte: ~/migi-core — live interactive session</text>
 
   <rect x="24" y="60" width="320" height="252" rx="8" fill="#090d13" stroke="#21262d" stroke-width="1" />
-  <text x="38" y="82" fill="#5ba3b0" font-size="11" font-weight="700">[ SPECIMEN: MIGI // RIGHT_HAND ]</text>
+  <text x="38" y="82" fill="#8b949e" font-size="11" font-weight="700">[ SPECIMEN: MIGI // RIGHT_HAND ]</text>
   <g class="migi-float" font-size="13.5">
-    <text x="36" y="112" fill="#c9d1d9" xml:space="preserve">            /\              </text>
-    <text x="36" y="132" fill="#c9d1d9" xml:space="preserve">           /  \    /\       </text>
-    <text x="36" y="152" fill="#c9d1d9" xml:space="preserve">      ____/    \__/  \      </text>
-    <text x="36" y="172" fill="#c9d1d9" xml:space="preserve">    .&#x27;    .------.    &#x27;.    </text>
-    <text x="36" y="192" fill="#5ba3b0" class="eye-pulse" xml:space="preserve">   /     /  (◉)   \     \   </text>
-    <text x="36" y="212" fill="#c9d1d9" xml:space="preserve">  |     |  &#x27;----&#x27;  |     |  </text>
-    <text x="36" y="232" fill="#c9d1d9" xml:space="preserve">   \     \________/     /   </text>
-    <text x="36" y="252" fill="#c9d1d9" xml:space="preserve">    &#x27;.      ||||      .&#x27;    </text>
-    <text x="36" y="272" fill="#c9d1d9" xml:space="preserve">      &#x27;----/||||\----&#x27;      </text>
-    <text x="36" y="292" fill="#c9d1d9" xml:space="preserve">          / |||| \          </text>
+    <text x="36" y="112" fill="#c9d1d9" xml:space="preserve">                            </text>
+    <text x="36" y="132" fill="#c9d1d9" xml:space="preserve">         .--------.    z    </text>
+    <text x="36" y="152" fill="#c9d1d9" xml:space="preserve">       .&#x27;          &#x27;. z     </text>
+    <text x="36" y="172" fill="#c9d1d9" xml:space="preserve">      /    ______    \      </text>
+    <text x="36" y="192" fill="#c9d1d9" xml:space="preserve">     |    (______)    |     </text>
+    <text x="36" y="212" fill="#c9d1d9" xml:space="preserve">     |                |     </text>
+    <text x="36" y="232" fill="#c9d1d9" xml:space="preserve">      \   &#x27;------&#x27;   /      </text>
+    <text x="36" y="252" fill="#c9d1d9" xml:space="preserve">       &#x27;.    ||    .&#x27;       </text>
+    <text x="36" y="272" fill="#c9d1d9" xml:space="preserve">         &#x27;---||---&#x27;         </text>
+    <text x="36" y="292" fill="#c9d1d9" xml:space="preserve">             ||             </text>
   </g>
 
-  <circle class="status-dot" cx="372" cy="75" r="4.5" fill="#5ba3b0" />
-  <text x="386" y="79" fill="#5ba3b0" font-size="12" font-weight="700">UYANIK // AKTIF GOZLEM</text>
+  <circle class="status-dot" cx="372" cy="75" r="4.5" fill="#6e7681" />
+  <text x="386" y="79" fill="#8b949e" font-size="12" font-weight="700">UYKU MODU // BEKLEMEDE</text>
 
   <text x="366" y="106" fill="#e6edf3" font-size="13" font-weight="700">HOST</text>
   <text x="470" y="106" fill="#c9d1d9" font-size="13">Ataberk (@Migradorr)</text>
 
   <text x="366" y="129" fill="#e6edf3" font-size="13" font-weight="700">STAGE</text>
-  <text x="470" y="129" fill="#5ba3b0" font-size="13" font-weight="600">Lv.1 // Larva</text>
+  <text x="470" y="129" fill="#6e7681" font-size="13" font-weight="600">Lv.1 // Larva</text>
 
   <text x="366" y="152" fill="#e6edf3" font-size="13" font-weight="700">LAST USER</text>
   <text x="470" y="152" fill="#c9d1d9" font-size="13">@Migradorr</text>
 
   <text x="366" y="175" fill="#e6edf3" font-size="13" font-weight="700">UPDATED</text>
-  <text x="470" y="175" fill="#8b949e" font-size="12">2026-12-28 00:58 TRT</text>
+  <text x="470" y="175" fill="#8b949e" font-size="12">2026-12-28 08:23 TRT</text>
 
   <text x="366" y="206" fill="#8b949e" font-size="11.5">EVOLUTION XP</text>
   <text x="812" y="206" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="700">45 / 100 XP (45%)</text>
@@ -115,11 +115,11 @@
   <text x="737" y="256" text-anchor="middle" fill="#8b949e" font-size="10.5">PARAZIT TARAMA</text>
   <text x="737" y="274" text-anchor="middle" fill="#c94a4a" font-size="15" font-weight="700">1</text>
 
-  <text x="366" y="306" fill="#8b949e" font-size="11.5" font-style="italic">migi$ &quot;Shinichi, biri profilimizi inceliyor.&quot;</text>
+  <text x="366" y="306" fill="#8b949e" font-size="11.5" font-style="italic">migi$ &quot;Zzz... 18 saattir kimse ugramadi, uyku dongusundeyim.&quot;</text>
 
   <rect x="24" y="324" width="792" height="84" rx="8" fill="#090d13" stroke="#21262d" stroke-width="1" />
-  <text x="38" y="340" fill="#5ba3b0" font-size="10.5" font-weight="700">tail -n 3 ~/.migi_activity.log</text>
+  <text x="38" y="340" fill="#8b949e" font-size="10.5" font-weight="700">tail -n 3 ~/.migi_activity.log</text>
   <text x="38" y="358" fill="#8b949e" font-size="11.5">&gt; 09:45 | @Migradorr -&gt; Migi&#x27;yi uyandirdi</text>
   <text x="38" y="377" fill="#8b949e" font-size="11.5">&gt; 09:43 | @Migradorr -&gt; Migi cekirdegi baslatildi</text>
-  <rect class="cursor-blink" x="798" y="387" width="7" height="12" fill="#5ba3b0" />
+  <rect class="cursor-blink" x="798" y="387" width="7" height="12" fill="#8b949e" />
 </svg>
